@@ -9,7 +9,7 @@ It already works as a Quick Capture app: type a thought, tick it off, and it sta
 ## 1. Clone
 
 ```sh
-git clone <this-repo-url> my-first-app
+git clone https://github.com/shershah1024/apple-ai-starter.git my-first-app
 cd my-first-app
 open MyFirstApp.xcodeproj
 ```
