@@ -1,0 +1,50 @@
+# The source of truth for the Xcode project.
+# Edit this file, then run: xcodegen generate
+name: MyFirstApp
+
+options:
+  bundleIdPrefix: com.yourname
+  deploymentTarget:
+    iOS: "17.0"
+    macOS: "14.0"
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+
+targets:
+  MyFirstApp:
+    type: application
+    platform: auto
+    supportedDestinations: [iOS, macOS]
+    sources: [MyFirstApp]
+    settings:
+      base:
+        # Make this unique to you, e.g. com.janedoe.habits
+        PRODUCT_BUNDLE_IDENTIFIER: com.yourname.myfirstapp
+
+        # Signing. A real iPhone needs your 10-character Team ID here.
+        # (A team picked in Xcode is lost the next time you run xcodegen.)
+        CODE_SIGN_STYLE: Automatic
+        DEVELOPMENT_TEAM: ""
+        "CODE_SIGN_IDENTITY[sdk=macosx*]": "-" # Mac: "Sign to Run Locally", no team needed
+        "CODE_SIGN_ENTITLEMENTS[sdk=macosx*]": MyFirstApp/MyFirstApp.entitlements
+        ENABLE_HARDENED_RUNTIME: YES
+
+        # Info.plist is generated from these keys. Add permission texts here, e.g.
+        # INFOPLIST_KEY_NSMicrophoneUsageDescription: "Records your voice notes."
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: My First App
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight
+
+schemes:
+  MyFirstApp:
+    build:
+      targets:
+        MyFirstApp: all
+    run:
+      config: Debug
